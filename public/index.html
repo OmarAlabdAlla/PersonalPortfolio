@@ -858,20 +858,158 @@
                 padding: 60px 0;
             }
         }
+
+        /* Portfolio V2 visual system */
+        :root {
+            color-scheme: dark;
+            --page: #171918;
+            --surface: #202321;
+            --surface-raised: #252926;
+            --line: #373d39;
+            --text: #f2f4f2;
+            --muted: #a7b0aa;
+            --accent: #55d68a;
+            --accent-strong: #32bd70;
+            --nav-height: 72px;
+        }
+
+        html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-height) + 22px); }
+        body { background: var(--page); color: var(--text); line-height: 1.72; letter-spacing: -0.015em; }
+        a { color: inherit; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+        .container { max-width: 1160px; padding-inline: 28px; }
+        .site-nav {
+            position: sticky; top: 0; z-index: 100; min-height: var(--nav-height);
+            background: rgba(23, 25, 24, .94); border-bottom: 1px solid rgba(167,176,170,.15);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+        }
+        .nav-inner { max-width: 1160px; min-height: var(--nav-height); margin: auto; padding: 0 28px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+        .nav-brand { text-decoration:none; color:var(--text); font-weight:700; letter-spacing:-.04em; font-size:1.04rem; white-space:nowrap; }
+        .nav-brand span { color:var(--accent); }
+        .nav-links { display:flex; align-items:center; gap:6px; list-style:none; }
+        .nav-links a { display:inline-flex; align-items:center; min-height:42px; padding:0 13px; border-radius:7px; color:var(--muted); font-size:.88rem; font-weight:550; text-decoration:none; transition:color .18s ease, background .18s ease; }
+        .nav-links a:hover, .nav-links a[aria-current="location"] { color:var(--text); background:rgba(85,214,138,.09); }
+        .nav-links a[aria-current="location"]::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--accent); margin-right:8px; }
+        .nav-toggle { display:none; align-items:center; justify-content:center; width:44px; height:44px; padding:0; border:1px solid var(--line); border-radius:9px; background:var(--surface); color:var(--text); cursor:pointer; }
+        .nav-toggle-lines, .nav-toggle-lines::before, .nav-toggle-lines::after { display:block; width:18px; height:2px; background:currentColor; border-radius:2px; transition:transform .2s ease; }
+        .nav-toggle-lines { position:relative; }
+        .nav-toggle-lines::before, .nav-toggle-lines::after { content:""; position:absolute; left:0; }
+        .nav-toggle-lines::before { top:-6px; }.nav-toggle-lines::after { top:6px; }
+        .nav-toggle[aria-expanded="true"] .nav-toggle-lines { background:transparent; }
+        .nav-toggle[aria-expanded="true"] .nav-toggle-lines::before { top:0; transform:rotate(45deg); }
+        .nav-toggle[aria-expanded="true"] .nav-toggle-lines::after { top:0; transform:rotate(-45deg); }
+        .skip-link { position:fixed; z-index:1000; left:16px; top:10px; padding:10px 14px; border-radius:7px; background:var(--accent); color:#102017; font-weight:700; transform:translateY(-150%); }
+        .skip-link:focus { transform:translateY(0); }
+        .hero { position:relative; overflow:hidden; padding:clamp(72px, 10vw, 128px) 0; text-align:left; color:var(--text); background:radial-gradient(ellipse at 78% 45%, rgba(85,214,138,.07), transparent 34%), #1d201e; border-bottom:1px solid var(--line); }
+        .hero::before { display:none; }
+        .hero::after { height:1px; background:linear-gradient(90deg, transparent, rgba(85,214,138,.65), transparent); }
+        .hero-layout { display:grid; grid-template-columns:minmax(0, 1fr) 300px; align-items:center; gap:clamp(42px, 8vw, 100px); }
+        .hero-copy { max-width:720px; }
+        .hero-kicker { display:inline-flex; align-items:center; gap:10px; margin-bottom:22px; color:var(--accent); text-transform:uppercase; letter-spacing:.16em; font-size:.76rem; font-weight:700; }
+        .hero-kicker::before { content:""; width:24px; height:1px; background:currentColor; }
+        .hero h1 { margin:0 0 12px; font-size:clamp(3rem, 6vw, 5.2rem); line-height:1.03; font-weight:650; letter-spacing:-.065em; }
+        .hero .subtitle { margin:0 0 22px; color:#d5dcd7; opacity:1; font-size:clamp(1.05rem, 2vw, 1.34rem); letter-spacing:-.025em; }
+        .hero .subtitle .cursor { display:none; }
+        .hero .summary { max-width:660px; margin:0 0 30px; color:var(--muted); opacity:1; font-size:1.04rem; line-height:1.8; font-weight:400; }
+        .hero-actions { display:flex; flex-wrap:wrap; gap:10px; }
+        .hero .btn { display:inline-flex; align-items:center; justify-content:center; min-height:46px; margin:0; padding:0 17px; border-radius:8px; font-size:.91rem; letter-spacing:0; z-index:1; }
+        .hero .btn-primary { background:var(--accent); color:#102017; border-color:var(--accent); box-shadow:none; }
+        .hero .btn-primary:hover { background:#73e5a0; border-color:#73e5a0; }
+        .hero .btn-outline { background:transparent; color:var(--text); border:1px solid #59615b; backdrop-filter:none; }
+        .hero .btn-outline:hover { background:var(--surface-raised); border-color:#858e87; }
+        .hero-portrait { justify-self:end; position:relative; width:min(100%, 290px); aspect-ratio:1; padding:9px; border:1px solid rgba(85,214,138,.3); border-radius:24px; background:rgba(255,255,255,.025); box-shadow:0 30px 80px rgba(0,0,0,.24); transform:rotate(2deg); }
+        .hero-portrait::after { content:""; position:absolute; inset:18px -14px -14px 18px; border:1px solid rgba(85,214,138,.2); border-radius:24px; z-index:-1; }
+        .profile-img { display:block; width:100%; height:100%; margin:0; border:0; border-radius:17px; object-fit:cover; box-shadow:none; transition:transform .35s ease; }
+        .hero-portrait:hover .profile-img { transform:scale(1.025); }
+        .contact-info { padding:18px 0; text-align:left; background:#1b1e1c; border-color:var(--line); }
+        .contact-info .container { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px 20px; }
+        .contact-item { margin:0; color:var(--muted); font-size:.91rem; font-weight:500; text-decoration:none; }
+        .contact-item:hover { color:var(--accent); }
+        .section { padding:clamp(76px, 9vw, 112px) 0; scroll-margin-top:calc(var(--nav-height) + 16px); }
+        .section:nth-of-type(even) { background:rgba(255,255,255,.012); }
+        .section-title { margin-bottom:52px; font-size:clamp(2rem, 3.8vw, 2.8rem); line-height:1.12; letter-spacing:-.05em; }
+        .section-title::before { top:-20px; width:34px; height:3px; border-radius:3px; background:var(--accent); }
+        .card { padding:32px; margin-bottom:24px; border:1px solid var(--line); border-top:1px solid var(--line); border-radius:13px; background:var(--surface); transition:transform .22s ease, border-color .22s ease, background .22s ease; }
+        .card:hover, .card:focus-within { transform:translateY(-3px); border-color:#4d6255; background:var(--surface-raised); }
+        .card-title { font-size:1.27rem; letter-spacing:-.03em; }
+        .card-subtitle { color:var(--accent); font-size:.98rem; }
+        .card-meta { color:#9ca79f; font-size:.91rem; }
+        .card-content { color:#c8cec9; font-size:.96rem; }
+        .grid { gap:18px; }
+        .project-card { cursor:default; }
+        .project-card:hover { transform:translateY(-4px); box-shadow:0 14px 32px rgba(0,0,0,.17); }
+        .project-btn { background:rgba(85,214,138,.1); color:var(--accent); border:1px solid rgba(85,214,138,.48); border-radius:7px; }
+        .project-btn:hover { background:var(--accent); color:#102017; box-shadow:none; }
+        .tag { background:rgba(85,214,138,.1); color:#b6f0cb; padding:5px 10px; margin:5px 5px 5px 0; border:1px solid rgba(85,214,138,.18); border-radius:5px; font-size:.78rem; }
+        .tag:hover { background:rgba(85,214,138,.16); transform:none; }
+        .modal { background:var(--surface); border-color:var(--line); }
+        .modal-tech .tag { background:rgba(85,214,138,.1); color:#b6f0cb; }
+        .modal-link { border-color:var(--accent); color:var(--accent); }
+        .footer { padding:38px 0; background:#151716; border-color:var(--line); }
+        .footer p { color:var(--muted); font-size:.9rem; }
+        .fade-in, .slide-in-left, .slide-in-right, .scale-in { transition-duration:.55s; }
+
+        @media (max-width: 768px) {
+            :root { --nav-height:64px; }
+            .nav-inner { min-height:var(--nav-height); padding:0 20px; }
+            .nav-toggle { display:inline-flex; }
+            .nav-links { display:none; position:absolute; top:calc(100% + 1px); left:0; right:0; padding:10px 20px 16px; background:#1b1e1c; border-bottom:1px solid var(--line); box-shadow:0 16px 28px rgba(0,0,0,.25); }
+            .site-nav.menu-open .nav-links { display:grid; gap:3px; }
+            .nav-links a { width:100%; min-height:46px; padding:0 12px; }
+            .hero { padding:68px 0 76px; }
+            .hero-layout { grid-template-columns:1fr; gap:34px; }
+            .hero-copy { order:2; }
+            .hero-portrait { order:1; justify-self:start; width:clamp(155px, 43vw, 220px); border-radius:19px; }
+            .hero-portrait::after { inset:12px -9px -9px 12px; border-radius:19px; }
+            .hero h1 { font-size:clamp(2.8rem, 11vw, 4rem); }
+            .hero .summary { font-size:.98rem; }
+            .hero .btn { min-height:44px; }
+            .contact-info .container { justify-content:flex-start; gap:12px 22px; }
+            .contact-item { display:inline-block; margin:0; font-size:.87rem; overflow-wrap:anywhere; }
+            .section { padding:72px 0; }
+            .section-title { margin-bottom:42px; }
+            .card { padding:26px 22px; margin-bottom:16px; }
+            .grid { gap:14px; }
+        }
+        @media (max-width: 420px) {
+            .container { padding-inline:20px; }
+            .hero-actions { display:grid; grid-template-columns:1fr 1fr; }
+            .hero .btn { padding-inline:10px; font-size:.84rem; }
+            .hero .btn:first-child { grid-column:1 / -1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior:auto; }
+            *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+            .fade-in, .slide-in-left, .slide-in-right, .scale-in, .section-title { opacity:1 !important; transform:none !important; }
+        }
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <nav class="site-nav" aria-label="Main navigation">
+        <div class="nav-inner">
+            <a class="nav-brand" href="#home" aria-label="Omar Alabdalla, home">OA<span>.</span></a>
+            <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span class="nav-toggle-lines" aria-hidden="true"></span></button>
+            <ul class="nav-links" id="primary-navigation">
+                <li><a href="#home">Home</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#skills">Skills</a></li><li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main id="main-content">
     <!-- Hero Section -->
-    <section class="hero"><div class="container">
-        <img src="/assets/profile.jpg?v=20261217" alt="Omar Alabdalla" class="profile-img">
-        <h1>Omar Alabdalla</h1>
-        <p class="subtitle"><span id="typing-text">Software Engineer</span><span class="cursor" aria-hidden="true">|</span></p>
-        <p class="summary">MSc graduate in Computer Science and Engineering, specialising in Data Science and AI at Chalmers University of Technology. Over one year of experience developing Python applications, backend services, data pipelines and AI-enabled solutions. Experienced in building applications using LLMs, RAG, machine learning, REST APIs and cloud technologies, translating business needs into practical technical solutions.</p>
-        <div><a href="mailto:omar.alabdalla87@yahoo.com" class="btn btn-primary">Contact Me</a><a href="https://www.linkedin.com/in/omar-alabdalla-4b5571148" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a></div>
+    <section class="hero" id="home"><div class="container hero-layout">
+        <div class="hero-copy">
+            <p class="hero-kicker">Software Engineer</p>
+            <h1>Omar Alabdalla</h1>
+            <p class="subtitle">AI, Data Science &amp; Automation</p>
+            <p class="summary">MSc graduate in Computer Science and Engineering, specialising in Data Science and AI at Chalmers University of Technology. Over one year of experience developing Python applications, backend services, data pipelines and AI-enabled solutions. Experienced in building applications using LLMs, RAG, machine learning, REST APIs and cloud technologies, translating business needs into practical technical solutions.</p>
+            <div class="hero-actions"><a href="#projects" class="btn btn-primary">Explore projects</a><a href="https://www.linkedin.com/in/omar-alabdalla-4b5571148" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a><a href="https://github.com/OmarAlabdAlla" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a><a href="mailto:omar.alabdalla87@yahoo.com" class="btn btn-outline">Contact</a></div>
+        </div>
+        <div class="hero-portrait"><img src="/assets/profile.jpg?v=20261217" alt="Omar Alabdalla" class="profile-img"></div>
     </div></section>
 
     <!-- Contact Info -->
-    <section class="contact-info slide-in-left" aria-label="Contact information"><div class="container">
+    <section class="contact-info slide-in-left" id="contact" aria-label="Contact information"><div class="container">
         <a class="contact-item" href="tel:+46704802532">📞 +46 70 480 25 32</a>
         <a class="contact-item" href="mailto:omar.alabdalla87@yahoo.com">📧 omar.alabdalla87@yahoo.com</a>
         <span class="contact-item">📍 Gothenburg, Sweden</span>
@@ -879,7 +1017,7 @@
     </div></section>
 
     <!-- Education Section -->
-    <section class="section"><div class="container">
+    <section class="section" id="education"><div class="container">
         <h2 class="section-title">Education</h2><div class="grid grid-2">
             <div class="card fade-in"><h3 class="card-title">MSc in Computer Science &amp; Engineering</h3>
                 <p class="card-subtitle">Chalmers University of Technology, Gothenburg, Sweden</p>
@@ -898,7 +1036,7 @@
         </div></div></section>
 
     <!-- Professional Experience Section -->
-    <section class="section"><div class="container">
+    <section class="section" id="experience"><div class="container">
         <h2 class="section-title">Professional Experience</h2><div class="grid">
             <div class="card fade-in"><h3 class="card-title">AI &amp; Data Science Intern</h3><p class="card-subtitle">Ernströmgruppen</p><p class="card-meta">📅 October - December 2026 | Gothenburg, Sweden</p><div class="card-content"><ul class="list"><li>Identify AI and automation opportunities across business processes and operational areas.</li><li>Evaluate AI tools and use cases based on technical feasibility, potential impact and business value.</li><li>Develop AI prototypes in collaboration with business units.</li><li>Support implementation of selected AI and automation solutions.</li></ul></div></div>
             <div class="card fade-in"><h3 class="card-title">System Developer</h3><p class="card-subtitle">Chalmers University of Technology, IT Division</p><p class="card-meta">📅 June 2025 - August 2026 | Gothenburg, Sweden</p><div class="card-content"><ul class="list"><li>Developed Python applications and backend services for AI-enabled and data-driven workflows.</li><li>Built data-processing pipelines using Python and SQL, and integrated systems through REST APIs.</li><li>Implemented authentication using Microsoft Entra ID and OIDC.</li><li>Worked with Power Automate, SharePoint, machine learning, LLMs, information retrieval and knowledge graphs.</li><li>Containerised and tested services using Docker.</li><li>Collaborated with stakeholders and technical teams to evaluate and improve solutions.</li></ul></div></div>
@@ -912,7 +1050,7 @@
     </div></section>
 
     <!-- Skills Section -->
-    <section class="section"><div class="container"><h2 class="section-title">Technical Skills</h2><div class="grid grid-2">
+    <section class="section" id="skills"><div class="container"><h2 class="section-title">Technical Skills</h2><div class="grid grid-2">
         <div class="card fade-in skill-group"><h3 class="card-title">Programming &amp; Data</h3><div class="card-content"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">C</span><span class="tag">TypeScript</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">PySpark</span></div></div>
         <div class="card fade-in skill-group"><h3 class="card-title">Machine Learning</h3><div class="card-content"><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Anomaly detection</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Model evaluation</span><span class="tag">Computer vision</span></div></div>
         <div class="card fade-in skill-group"><h3 class="card-title">Generative AI</h3><div class="card-content"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">GraphRAG</span><span class="tag">Semantic search</span><span class="tag">Tool calling</span><span class="tag">Prompt engineering</span><span class="tag">MCP</span></div></div>
@@ -939,6 +1077,7 @@
             <p>&copy; 2026 Omar Alabdalla. All rights reserved.</p>
         </div>
     </footer>
+    </main>
 
     <!-- Project Modals -->
     <div id="modal-overlay" class="modal-overlay" aria-hidden="true" onclick="closeModal(event)">
@@ -971,14 +1110,41 @@
     </script>
 
     <script>
-        // Add smooth scrolling for any future navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                document.querySelector(this.getAttribute('href')).scrollIntoView({
-                    behavior: 'smooth'
+        // Accessible responsive navigation and scroll-aware active section.
+        const siteNav = document.querySelector('.site-nav');
+        const navToggle = document.querySelector('.nav-toggle');
+        const navLinks = Array.from(document.querySelectorAll('.nav-links a'));
+        function closeNavMenu(returnFocus) {
+            siteNav.classList.remove('menu-open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.setAttribute('aria-label', 'Open navigation menu');
+            if (returnFocus) navToggle.focus();
+        }
+        navToggle.addEventListener('click', function () {
+            const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+            siteNav.classList.toggle('menu-open', !isOpen);
+            navToggle.setAttribute('aria-expanded', String(!isOpen));
+            navToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        });
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () { closeNavMenu(false); });
+        });
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && siteNav.classList.contains('menu-open')) closeNavMenu(true);
+        });
+        const sectionObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                const currentId = entry.target.id;
+                navLinks.forEach(function (link) {
+                    if (link.hash === '#' + currentId) link.setAttribute('aria-current', 'location');
+                    else link.removeAttribute('aria-current');
                 });
             });
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+        ['home', 'projects', 'experience', 'education', 'skills', 'contact'].forEach(function (id) {
+            const section = document.getElementById(id);
+            if (section) sectionObserver.observe(section);
         });
 
         // Enhanced scroll animations
@@ -999,46 +1165,6 @@
         document.querySelectorAll('.fade-in, .slide-in-left, .slide-in-right, .scale-in, .section-title').forEach(element => {
             scrollObserver.observe(element);
         });
-
-        // Typing animation for hero subtitle
-        const roles = [
-            "Software Engineer",
-            "AI & Machine Learning Developer",
-            "AI & Automation Developer"
-        ];
-        
-        let roleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const typingElement = document.getElementById('typing-text');
-        
-        function typeRole() {
-            const currentRole = roles[roleIndex];
-            
-            if (isDeleting) {
-                typingElement.textContent = currentRole.substring(0, charIndex - 1);
-                charIndex--;
-            } else {
-                typingElement.textContent = currentRole.substring(0, charIndex + 1);
-                charIndex++;
-            }
-            
-            let typeSpeed = isDeleting ? 50 : 100;
-            
-            if (!isDeleting && charIndex === currentRole.length) {
-                typeSpeed = 2000; // Pause at end
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                roleIndex = (roleIndex + 1) % roles.length;
-                typeSpeed = 500; // Pause before next role
-            }
-            
-            setTimeout(typeRole, typeSpeed);
-        }
-        
-        // Start typing animation after a short delay
-        setTimeout(typeRole, 1000);
 
         // Project data powers both project grids and their detail modals.
         const projectData = {
