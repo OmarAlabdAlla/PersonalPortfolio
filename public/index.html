@@ -3,22 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Omar Alabdalla - MSc Data Science & AI student at Chalmers University. 9+ years experience in software development, machine learning, and educational leadership. View projects including solar tracking systems and Volvo collaboration.">
-    <meta name="keywords" content="Omar Alabdalla, Data Science, AI, Machine Learning, Chalmers University, Software Development, Python, Java, Solar Energy, Portfolio">
+    <meta name="description" content="Omar Alabdalla is a Software Engineer specialising in AI and Machine Learning, with experience in Python applications, backend services, data pipelines, LLMs, RAG and cloud technologies.">
+    <meta name="keywords" content="Omar Alabdalla, Software Engineer, Artificial Intelligence, Machine Learning, Data Science, Python, LLM, RAG, Backend Development, Data Pipelines, Chalmers">
     <meta name="author" content="Omar Alabdalla">
-    <meta property="og:title" content="Omar Alabdalla - Data Science & AI Portfolio">
-    <meta property="og:description" content="MSc Data Science & AI student showcasing 9+ years of experience in software development, machine learning, and innovative engineering solutions.">
+    <meta property="og:title" content="Omar Alabdalla - Software Engineer | AI &amp; Machine Learning">
+    <meta property="og:description" content="Software Engineer specialising in AI and Machine Learning. MSc graduate from Chalmers University of Technology, building practical AI-enabled applications and data systems.">
     <meta property="og:type" content="website">
-    <meta property="og:url" content="http://localhost:3000">
-    <meta property="og:image" content="/assets/profile.jpg">
+    <meta property="og:url" content="https://omar-alabdalla.onrender.com/">
+    <meta property="og:image" content="https://omar-alabdalla.onrender.com/assets/profile.jpg">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Omar Alabdalla - Data Science & AI Portfolio">
-    <meta name="twitter:description" content="MSc Data Science & AI student with 9+ years experience in software development and machine learning.">
+    <meta name="twitter:title" content="Omar Alabdalla - Software Engineer | AI &amp; Machine Learning">
+    <meta name="twitter:description" content="Software Engineer specialising in AI and Machine Learning, with experience across Python, LLMs, RAG, backend services and data pipelines.">
+    <meta name="twitter:image" content="https://omar-alabdalla.onrender.com/assets/profile.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="preload" href="/assets/profile.jpg" as="image">
-    <title>Omar Alabdalla - Portfolio</title>
+    <title>Omar Alabdalla - Software Engineer | AI &amp; Machine Learning</title>
     <style>
         * {
             margin: 0;
@@ -319,65 +320,18 @@
             grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
         }
 
-        .skill-item {
-            margin-bottom: 24px;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 8px;
-        }
-
-        .skill-name {
-            font-weight: 600;
-            color: #ffffff;
-            font-size: 1rem;
-        }
-
-        .skill-percent {
-            font-weight: 500;
+        .skill-group .card-content { line-height: 1.8; }
+        .skill-group .tag { margin: 0 6px 8px 0; }
+        .secondary-project { padding: 30px; border-top-width: 2px; }
+        .secondary-project .card-title { font-size: 1.25rem; }
+        .secondary-project .project-btn {
+            width: auto;
+            padding: 10px 18px;
+            background: rgba(34, 197, 94, 0.1);
             color: #22c55e;
-            font-size: 0.9rem;
+            border: 1px solid #22c55e;
         }
-
-        .skill-bar {
-            background: #2a2a2a;
-            border-radius: 10px;
-            height: 12px;
-            overflow: hidden;
-            border: 1px solid #404040;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: linear-gradient(90deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
-            border-radius: 10px;
-            width: 0%;
-            transition: width 2s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-        }
-
-        .skill-progress::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
-            animation: shimmer 2s infinite linear;
-        }
-
-        @keyframes shimmer {
-            0% { transform: translateX(-100%); }
-            100% { transform: translateX(100%); }
-        }
-
-        .skill-progress.animate {
-            width: var(--progress);
-        }
+        .secondary-project .project-btn:hover { background: #22c55e; color: #ffffff; }
 
         /* Project Card Styles */
         .project-card {
@@ -670,6 +624,23 @@
             transform: translateY(0);
         }
 
+        .section-title.secondary-projects-title {
+            font-size: 1.75rem;
+            margin: 70px 0 36px;
+            color: #d1d5db;
+            font-weight: 600;
+        }
+
+        .section-title.secondary-projects-title::before {
+            width: 36px;
+            height: 3px;
+            top: -18px;
+        }
+
+        .section-title.secondary-projects-title::after {
+            display: none;
+        }
+
         /* Hero section entrance animation */
         .hero {
             opacity: 0;
@@ -890,536 +861,92 @@
 </head>
 <body>
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="container">
-            <img src="/assets/profile.jpg" alt="Omar Alabdalla" class="profile-img">
-            <h1>Omar Alabdalla</h1>
-            <p class="subtitle">
-                <span id="typing-text">MSc Data Science & AI</span>
-                <span class="cursor">|</span>
-            </p>
-            <p class="summary">Accomplished Computer Science and Engineering graduate pursuing advanced studies in Data Science and AI at Chalmers University of Technology. Demonstrated expertise in software development, machine learning, and educational leadership with 9+ years of professional experience across multiple sectors.</p>
-            <div>
-                <a href="mailto:omar.alabdalla87@yahoo.com" class="btn btn-primary">Contact Me</a>
-                <a href="https://www.linkedin.com/in/omar-alabdalla-4b5571148" target="_blank" class="btn btn-outline">LinkedIn Profile</a>
-            </div>
-        </div>
-    </section>
+    <section class="hero"><div class="container">
+        <img src="/assets/profile.jpg" alt="Omar Alabdalla" class="profile-img">
+        <h1>Omar Alabdalla</h1>
+        <p class="subtitle"><span id="typing-text">Software Engineer</span><span class="cursor" aria-hidden="true">|</span></p>
+        <p class="summary">MSc graduate in Computer Science and Engineering, specialising in Data Science and AI at Chalmers University of Technology. Over one year of experience developing Python applications, backend services, data pipelines and AI-enabled solutions. Experienced in building applications using LLMs, RAG, machine learning, REST APIs and cloud technologies, translating business needs into practical technical solutions.</p>
+        <div><a href="mailto:omar.alabdalla87@yahoo.com" class="btn btn-primary">Contact Me</a><a href="https://www.linkedin.com/in/omar-alabdalla-4b5571148" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn Profile</a></div>
+    </div></section>
 
     <!-- Contact Info -->
-    <section class="contact-info slide-in-left">
-        <div class="container">
-            <div class="contact-item">📞 +46 704 80 25 32</div>
-            <div class="contact-item">📧 omar.alabdalla87@yahoo.com</div>
-            <div class="contact-item">📍 Gothenburg, Sweden</div>
-        </div>
-    </section>
+    <section class="contact-info slide-in-left" aria-label="Contact information"><div class="container">
+        <a class="contact-item" href="tel:+46704802532">📞 +46 70 480 25 32</a>
+        <a class="contact-item" href="mailto:omar.alabdalla87@yahoo.com">📧 omar.alabdalla87@yahoo.com</a>
+        <span class="contact-item">📍 Gothenburg, Sweden</span>
+        <a class="contact-item" href="https://github.com/OmarAlabdAlla" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div></section>
 
     <!-- Education Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Education</h2>
-            <div class="grid grid-2">
-                <div class="card fade-in">
-                    <h3 class="card-title">Master of Science in Data Science and AI</h3>
-                    <p class="card-subtitle">Chalmers University of Technology, Gothenburg</p>
-                    <p class="card-meta">📅 August 2024 – Present (Expected graduation: June 2026)</p>
-                    <div class="card-content">
-                        <p><strong>Focus Areas:</strong> Machine Learning, Deep Learning, Statistical Analysis, Computer Vision</p>
-                        <p><strong>Selected Coursework:</strong></p>
-                        <div>
-                            <span class="tag">Introduction to Data Science and AI</span>
-                            <span class="tag">Nonlinear Optimization</span>
-                            <span class="tag">Image Processing</span>
-                            <span class="tag">Advanced Machine Learning</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Bachelor of Science in Computer Science and Engineering</h3>
-                    <p class="card-subtitle">Chalmers University of Technology, Gothenburg</p>
-                    <p class="card-meta">📅 August 2021 - June 2024 | <strong>GPA: 4.4/5.0</strong></p>
-                    <div class="card-content">
-                        <p><strong>Academic Excellence:</strong> Teaching Assistant for Data Structures & Algorithms and Parallel Programming</p>
-                        <p><strong>Core Competencies:</strong></p>
-                        <div>
-                            <span class="tag">Linear Algebra</span>
-                            <span class="tag">Object-Oriented Programming</span>
-                            <span class="tag">Data Structures & Algorithms</span>
-                            <span class="tag">Parallel Programming</span>
-                            <span class="tag">Control Theory</span>
-                            <span class="tag">Software Engineering</span>
-                        </div>
-                    </div>
+    <section class="section"><div class="container">
+        <h2 class="section-title">Education</h2><div class="grid grid-2">
+            <div class="card fade-in"><h3 class="card-title">MSc in Computer Science &amp; Engineering</h3>
+                <p class="card-subtitle">Chalmers University of Technology, Gothenburg, Sweden</p>
+                <p class="card-meta">📅 2021-2026 | Completed June 2026 | <strong>GPA: 4.24/5.0 (credit-weighted)</strong></p>
+                <div class="card-content"><p><strong>Master's programme:</strong> Data Science &amp; AI</p><p><strong>Relevant coursework:</strong></p>
+                    <div><span class="tag">Applied Machine Learning</span><span class="tag">Deep Machine Learning</span><span class="tag">Design of AI Systems</span><span class="tag">Machine Learning for Natural Language Processing</span><span class="tag">Statistical Learning for Big Data</span><span class="tag">Databases and Computational Techniques for Large-Scale Data</span></div>
                 </div>
             </div>
-        </div>
-    </section>
+            <div class="card fade-in"><h3 class="card-title">BSc in Computer Science &amp; Engineering</h3>
+                <p class="card-subtitle">Chalmers University of Technology, Gothenburg, Sweden</p>
+                <p class="card-meta">📅 Completed June 2024 | <strong>GPA: 4.4/5.0</strong></p>
+                <div class="card-content"><p><strong>Academic experience:</strong> Teaching Assistant for Data Structures &amp; Algorithms and Parallel Programming.</p>
+                    <p><strong>Core competencies:</strong></p><div><span class="tag">Linear Algebra</span><span class="tag">Object-Oriented Programming</span><span class="tag">Data Structures &amp; Algorithms</span><span class="tag">Parallel Programming</span><span class="tag">Control Theory</span><span class="tag">Software Engineering</span></div>
+                </div>
+            </div>
+        </div></div></section>
 
     <!-- Professional Experience Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Professional Experience</h2>
-            <div class="grid">
-                <div class="card fade-in">
-                    <h3 class="card-title">System Developer</h3>
-                    <p class="card-subtitle">Chalmers University of Technology</p>
-                    <p class="card-meta">📅 June 2025 - September 2025 | Gothenburg, Sweden</p>
-                    <div class="card-content">
-                        <p><strong>AI Implementation Research:</strong></p>
-                        <ul class="list">
-                            <li>Exploring advanced AI implementations and integration strategies for university systems</li>
-                            <li>Contributing to research and development of AI-powered solutions in academic environments</li>
-                            <li>Collaborating with faculty and technical teams on innovative AI applications</li>
-                            <li>Applying Data Science and AI expertise in real-world university technology projects</li>
-                        </ul>
-                        <p><strong>Technical Focus:</strong></p>
-                        <ul class="list">
-                            <li>Leveraging Master's program knowledge in practical AI system development</li>
-                            <li>Bridging academic research with practical implementation solutions</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Transport Officer</h3>
-                    <p class="card-subtitle">Swedish Prison and Probation Service - National Transport Unit (NTE)</p>
-                    <p class="card-meta">📅 Summer 2023 & 2024 | Gothenburg, Sweden</p>
-                    <div class="card-content">
-                        <p><strong>Key Responsibilities:</strong></p>
-                        <ul class="list">
-                            <li>Executed secure transportation protocols for high-risk individuals across judicial facilities</li>
-                            <li>Conducted professional surveillance operations during court proceedings and medical appointments</li>
-                            <li>Maintained strict adherence to safety and security regulations in critical situations</li>
-                        </ul>
-                        <p><strong>Professional Development:</strong></p>
-                        <ul class="list">
-                            <li>Enhanced crisis management and situational awareness capabilities</li>
-                            <li>Developed expertise in legal procedural compliance and inter-agency coordination</li>
-                            <li>Strengthened conflict resolution and team collaboration skills in high-pressure environments</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Mathematics Mentor</h3>
-                    <p class="card-subtitle">Intize Educational Initiative</p>
-                    <p class="card-meta">📅 October 2023 - June 2024 | Remote</p>
-                    <div class="card-content">
-                        <p><strong>Educational Leadership:</strong></p>
-                        <ul class="list">
-                            <li>Designed and delivered personalized mathematics instruction for high school students</li>
-                            <li>Developed innovative problem-solving methodologies to enhance student comprehension</li>
-                            <li>Provided targeted exam preparation strategies, resulting in improved student performance</li>
-                            <li>Mentored students in analytical thinking and mathematical reasoning skills</li>
-                        </ul>
-                        <p><strong>Impact & Contribution:</strong></p>
-                        <ul class="list">
-                            <li>Volunteered expertise to support educational equity through non-profit mathematics program</li>
-                            <li>Built confidence in students through structured learning approaches and positive reinforcement</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Study Counselor & Native Language Instructor</h3>
-                    <p class="card-subtitle">Ånge Municipality, Västernorrland County</p>
-                    <p class="card-meta">📅 August 2015 – Present (9+ years) | Sweden</p>
-                    <div class="card-content">
-                        <p><strong>Academic Support & Guidance:</strong></p>
-                        <ul class="list">
-                            <li>Provided comprehensive academic counseling and subject-specific tutoring across multiple disciplines</li>
-                            <li>Designed individualized learning plans to ensure optimal student progress and achievement</li>
-                            <li>Delivered native language instruction to enhance students' linguistic and cultural competencies</li>
-                            <li>Collaborated with educational teams to implement effective student support strategies</li>
-                        </ul>
-                        <p><strong>Professional Excellence:</strong></p>
-                        <ul class="list">
-                            <li>Developed advanced pedagogical expertise in curriculum design and instructional methodology</li>
-                            <li>Implemented innovative teaching approaches resulting in measurable improvements in student engagement</li>
-                            <li>Established long-term educational partnerships supporting diverse student populations</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-
+    <section class="section"><div class="container">
+        <h2 class="section-title">Professional Experience</h2><div class="grid">
+            <div class="card fade-in"><h3 class="card-title">AI &amp; Data Science Intern</h3><p class="card-subtitle">Ernströmgruppen</p><p class="card-meta">📅 October-December 2026 | Gothenburg, Sweden</p><div class="card-content"><ul class="list"><li>Identify AI and automation opportunities across business processes and operational areas.</li><li>Evaluate AI tools and use cases based on technical feasibility, potential impact and business value.</li><li>Develop AI prototypes in collaboration with business units.</li><li>Support implementation of selected AI and automation solutions.</li></ul></div></div>
+            <div class="card fade-in"><h3 class="card-title">System Developer</h3><p class="card-subtitle">Chalmers University of Technology, IT Division</p><p class="card-meta">📅 June 2025-August 2026 | Gothenburg, Sweden</p><div class="card-content"><ul class="list"><li>Developed Python applications and backend services for AI-enabled and data-driven workflows.</li><li>Built data-processing pipelines using Python and SQL, and integrated systems through REST APIs.</li><li>Implemented authentication using Microsoft Entra ID and OIDC.</li><li>Worked with Power Automate, SharePoint, machine learning, LLMs, information retrieval and knowledge graphs.</li><li>Containerised and tested services using Docker.</li><li>Collaborated with stakeholders and technical teams to evaluate and improve solutions.</li></ul></div></div>
+            <div class="card fade-in"><h3 class="card-title">Transport Officer</h3><p class="card-subtitle">Swedish Prison and Probation Service, National Transport Unit (NTE)</p><p class="card-meta">📅 Summers 2023 and 2024 | Gothenburg, Sweden</p><div class="card-content"><p><strong>Responsibilities:</strong></p><ul class="list"><li>Executed secure transportation protocols for individuals across judicial facilities.</li><li>Conducted surveillance operations during court proceedings and medical appointments.</li><li>Maintained adherence to safety and security regulations.</li></ul><p><strong>Professional development:</strong></p><ul class="list"><li>Enhanced crisis management and situational awareness.</li><li>Developed experience in legal procedural compliance and inter-agency coordination.</li><li>Strengthened conflict resolution and team collaboration skills.</li></ul></div></div>
+            <div class="card fade-in"><h3 class="card-title">Mathematics Mentor</h3><p class="card-subtitle">Chalmers University of Technology</p><p class="card-meta">📅 October 2023 - June 2024 | Gothenburg, Sweden</p><div class="card-content"><p><strong>Educational support:</strong></p><ul class="list"><li>Designed and delivered personalised mathematics instruction for high school students.</li><li>Developed problem-solving approaches to support student understanding.</li><li>Provided exam preparation strategies and mentored students in analytical thinking.</li></ul><p><strong>Contribution:</strong></p><ul class="list"><li>Volunteered with a non-profit mathematics programme.</li><li>Supported student confidence through structured learning and positive reinforcement.</li></ul></div></div>
+            <div class="card fade-in"><h3 class="card-title">Study Counselor &amp; Native Language Instructor</h3><p class="card-subtitle">Ånge Municipality, Västernorrland County</p><p class="card-meta">📅 August 2015-Present | Sweden</p><div class="card-content"><p><strong>Academic support:</strong></p><ul class="list"><li>Provided academic counseling and subject-specific tutoring across multiple disciplines.</li><li>Designed individualized learning plans to support student progress.</li><li>Delivered native language instruction and collaborated with educational teams on student support.</li></ul><p><strong>Professional contribution:</strong></p><ul class="list"><li>Developed experience in curriculum design and instructional methods.</li><li>Used varied teaching approaches to support student engagement.</li><li>Built long-term educational partnerships supporting diverse student populations.</li></ul></div></div>
+        </div></div></section>
 
     <!-- Projects Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Featured Projects</h2>
-            <div class="grid grid-3">
-                <div class="card project-card fade-in" data-project="solar">
-                    <h3 class="card-title">Automatic Sun Tracking Solution for Optimal Energy Production</h3>
-                    <div class="card-content">
-                        <p>Bachelor's Thesis project developing a dual-axis solar tracker system to automatically follow the sun for optimal photovoltaic energy production.</p>
-                        
-                        <h4>Technologies:</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Microcontroller Programming</span>
-                            <span class="tag">Sensor Integration</span>
-                            <span class="tag">Solar Energy Systems</span>
-                            <span class="tag">System Calibration</span>
-                        </div>
-                        
-                        <button class="project-btn" onclick="openModal('solar')">
-                            <span>View Details</span>
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card project-card fade-in" data-project="volvo">
-                    <h3 class="card-title">Volvo Cars: Waste Data Visualization and Reporting Project</h3>
-                    <div class="card-content">
-                        <p>Collaborated with Volvo Cars on waste management optimization at Torslanda facility.</p>
-                        
-                        <h4>Technologies:</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Data Analysis</span>
-                            <span class="tag">Data Visualization</span>
-                            <span class="tag">KPI Development</span>
-                            <span class="tag">Interactive Mapping</span>
-                        </div>
-                        
-                        <button class="project-btn" onclick="openModal('volvo')">
-                            <span>View Details</span>
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <div class="card project-card fade-in" data-project="security">
-                    <h3 class="card-title">Security System Project</h3>
-                    <div class="card-content">
-                        <p>Developed a comprehensive security system using MD-407 microcontrollers connected via Controller Area Network (CAN-bus).</p>
-                        
-                        <h4>Technologies:</h4>
-                        <div class="tech-tags">
-                            <span class="tag">Microcontroller Programming</span>
-                            <span class="tag">CAN-bus Protocol</span>
-                            <span class="tag">Network Communication</span>
-                            <span class="tag">Security Systems</span>
-                        </div>
-                        
-                        <button class="project-btn" onclick="openModal('security')">
-                            <span>View Details</span>
-                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                <path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 0 0-1.417.923A3.927 3.927 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 0 0-.923-1.417A3.911 3.911 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 0 1-.92-.598 2.48 2.48 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92zm-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217zm0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334z"/>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section" id="projects"><div class="container">
+        <h2 class="section-title">Featured Projects</h2><div class="grid grid-3" id="featured-projects"></div>
+        <h3 class="section-title secondary-projects-title">Other Selected Projects</h3><div class="grid grid-3" id="other-projects"></div>
+    </div></section>
 
     <!-- Skills Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Technical Skills</h2>
-            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(min(400px, 100%), 1fr)); gap: 30px;">
-                <div class="card fade-in">
-                    <h3 class="card-title">Programming Languages</h3>
-                    <div class="card-content">
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Python</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Java</span>
-                                <span class="skill-percent">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Matlab</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">C</span>
-                                <span class="skill-percent">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">C++</span>
-                                <span class="skill-percent">65%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="65"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">C#</span>
-                                <span class="skill-percent">60%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="60"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Data Science & AI</h3>
-                    <div class="card-content">
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Data Visualization</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Machine Learning</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Image Processing</span>
-                                <span class="skill-percent">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Mathematical Statistics</span>
-                                <span class="skill-percent">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Control Theory</span>
-                                <span class="skill-percent">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Development Tools</h3>
-                    <div class="card-content">
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">VS Code</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">GitHub</span>
-                                <span class="skill-percent">90%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="90"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Cursor IDE</span>
-                                <span class="skill-percent">85%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="85"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Streamlit</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Replit</span>
-                                <span class="skill-percent">80%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="80"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Specialized Technologies</h3>
-                    <div class="card-content">
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">OpenAI API</span>
-                                <span class="skill-percent">75%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="75"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Neo4j</span>
-                                <span class="skill-percent">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Claude/LightLLM</span>
-                                <span class="skill-percent">70%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="70"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">Canvas LMS API</span>
-                                <span class="skill-percent">65%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="65"></div>
-                            </div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-header">
-                                <span class="skill-name">VHDL</span>
-                                <span class="skill-percent">55%</span>
-                            </div>
-                            <div class="skill-bar">
-                                <div class="skill-progress" data-progress="55"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section"><div class="container"><h2 class="section-title">Technical Skills</h2><div class="grid grid-2">
+        <div class="card fade-in skill-group"><h3 class="card-title">Programming &amp; Data</h3><div class="card-content"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Java</span><span class="tag">C++</span><span class="tag">C</span><span class="tag">TypeScript</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">PySpark</span></div></div>
+        <div class="card fade-in skill-group"><h3 class="card-title">Machine Learning</h3><div class="card-content"><span class="tag">scikit-learn</span><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Anomaly detection</span><span class="tag">Classification</span><span class="tag">Clustering</span><span class="tag">Model evaluation</span><span class="tag">Computer vision</span></div></div>
+        <div class="card fade-in skill-group"><h3 class="card-title">Generative AI</h3><div class="card-content"><span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">AI Agents</span><span class="tag">GraphRAG</span><span class="tag">Semantic search</span><span class="tag">Tool calling</span><span class="tag">Prompt engineering</span><span class="tag">MCP</span></div></div>
+        <div class="card fade-in skill-group"><h3 class="card-title">Backend &amp; System Integration</h3><div class="card-content"><span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">Microsoft Graph</span><span class="tag">Microsoft Entra ID/OIDC</span><span class="tag">TOPdesk APIs</span><span class="tag">Microsoft Dynamics 365 Business Central</span></div></div>
+        <div class="card fade-in skill-group"><h3 class="card-title">Data Engineering</h3><div class="card-content"><span class="tag">ETL/ELT pipelines</span><span class="tag">PostgreSQL</span><span class="tag">PostGIS</span><span class="tag">Data integration</span><span class="tag">Data transformation</span><span class="tag">Data quality validation</span></div></div>
+        <div class="card fade-in skill-group"><h3 class="card-title">Cloud, Deployment &amp; DevOps</h3><div class="card-content"><span class="tag">AWS</span><span class="tag">GCP</span><span class="tag">Azure (basic)</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">Coolify</span><span class="tag">Git</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">Linux</span><span class="tag">pytest</span></div></div>
+    </div></div></section>
 
     <!-- Languages Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">Languages</h2>
-            <div class="grid grid-3">
-                <div class="card fade-in">
-                    <h3 class="card-title">Swedish</h3>
-                    <div class="card-content">
-                        <p>Fluent in speaking, reading, and writing</p>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">English</h3>
-                    <div class="card-content">
-                        <p>Proficient in spoken and written communication</p>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Arabic</h3>
-                    <div class="card-content">
-                        <p>Native language, fluent in speaking and writing</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section"><div class="container"><h2 class="section-title">Languages</h2><div class="grid grid-3">
+        <div class="card fade-in"><h3 class="card-title">Swedish</h3><div class="card-content"><p>Fluent</p></div></div>
+        <div class="card fade-in"><h3 class="card-title">English</h3><div class="card-content"><p>Fluent</p></div></div>
+        <div class="card fade-in"><h3 class="card-title">Arabic</h3><div class="card-content"><p>Native</p></div></div>
+    </div></div></section>
 
     <!-- References Section -->
-    <section class="section">
-        <div class="container">
-            <h2 class="section-title">References</h2>
-            <div class="grid grid-3">
-                <div class="card fade-in">
-                    <h3 class="card-title">PhD Håkan Burden</h3>
-                    <p class="card-subtitle">Chalmers University of Technology</p>
-                    <div class="card-content">
-                        <p>📞 031-7724812</p>
-                        <p>📧 hakan.bruden@ri.se</p>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Paul Pakkala</h3>
-                    <p class="card-subtitle">Rektor/Ånge Kommun</p>
-                    <div class="card-content">
-                        <p>📞 0761380642</p>
-                        <p>📧 paul.pakkala@ange.se</p>
-                    </div>
-                </div>
-
-                <div class="card fade-in">
-                    <h3 class="card-title">Katrinne Bylund</h3>
-                    <p class="card-subtitle">Rektor Gnarps skola/Nordanstigs kommun</p>
-                    <div class="card-content">
-                        <p>📞 076–2005212</p>
-                        <p>📧 katrinne@live.se</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+    <section class="section"><div class="container"><h2 class="section-title">References</h2>
+        <div class="card fade-in"><div class="card-content"><p>References available upon request.</p></div></div>
+    </div></section>
 
     <!-- Footer -->
     <footer class="footer scale-in">
         <div class="container">
-            <p>&copy; 2025 Omar Alabdalla. All rights reserved.</p>
+            <p>&copy; 2026 Omar Alabdalla. All rights reserved.</p>
         </div>
     </footer>
 
     <!-- Project Modals -->
-    <div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
-        <div class="modal">
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true" onclick="closeModal(event)">
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
             <div class="modal-header">
                 <h2 id="modal-title" class="modal-title"></h2>
-                <button class="modal-close" onclick="closeModal()">&times;</button>
+                <button class="modal-close" aria-label="Close project details" onclick="closeModal()">&times;</button>
             </div>
             <div class="modal-content" id="modal-content">
                 <!-- Content will be populated by JavaScript -->
@@ -1432,30 +959,15 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Omar Alabdalla",
-        "jobTitle": "MSc Data Science & AI Student",
-        "affiliation": {
-            "@type": "Organization",
-            "name": "Chalmers University of Technology"
-        },
-        "alumniOf": {
-            "@type": "Organization",
-            "name": "Chalmers University of Technology"
-        },
+        "jobTitle": "Software Engineer",
+        "description": "Software Engineer specialising in AI and Machine Learning.",
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Chalmers University of Technology" },
         "email": "omar.alabdalla87@yahoo.com",
-        "url": "http://localhost:3000",
-        "image": "/assets/profile.jpg",
-        "sameAs": [
-            "https://www.linkedin.com/in/omar-alabdalla-4b5571148"
-        ],
-        "knowsAbout": [
-            "Data Science",
-            "Artificial Intelligence",
-            "Machine Learning",
-            "Software Development",
-            "Python",
-            "Java",
-            "Solar Energy Systems"
-        ]
+        "telephone": "+46 70 480 25 32",
+        "url": "https://omar-alabdalla.onrender.com/",
+        "image": "https://omar-alabdalla.onrender.com/assets/profile.jpg",
+        "sameAs": ["https://www.linkedin.com/in/omar-alabdalla-4b5571148", "https://github.com/OmarAlabdAlla"],
+        "knowsAbout": ["Software Engineering", "Artificial Intelligence", "Machine Learning", "Data Science", "Large Language Models", "Retrieval-Augmented Generation", "Python", "Data Engineering"]
     }
     </script>
 
@@ -1491,12 +1003,9 @@
 
         // Typing animation for hero subtitle
         const roles = [
-            "MSc Data Science & AI Student",
-            "Software Developer",
-            "Machine Learning Engineer", 
-            "Educational Leader",
-            "Computer Science Engineer",
-            "AI Research Enthusiast"
+            "Software Engineer",
+            "AI & Machine Learning Developer",
+            "AI & Automation Developer"
         ];
         
         let roleIndex = 0;
@@ -1532,183 +1041,212 @@
         // Start typing animation after a short delay
         setTimeout(typeRole, 1000);
 
-        // Animate skill progress bars when they come into view
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const progressBar = entry.target;
-                    const progress = progressBar.getAttribute('data-progress');
-                    
-                    // Set the CSS custom property for the width
-                    progressBar.style.setProperty('--progress', progress + '%');
-                    
-                    // Add animation class with a small delay for stagger effect
-                    setTimeout(() => {
-                        progressBar.classList.add('animate');
-                        progressBar.style.width = progress + '%';
-                    }, Math.random() * 300);
-                    
-                    // Stop observing this element
-                    skillObserver.unobserve(progressBar);
-                }
-            });
-        }, {
-            threshold: 0.5,
-            rootMargin: '0px 0px -100px 0px'
-        });
-
-        // Observe all skill progress bars
-        document.querySelectorAll('.skill-progress').forEach(bar => {
-            skillObserver.observe(bar);
-        });
-
-        // Project modal data
+        // Project data powers both project grids and their detail modals.
         const projectData = {
-            solar: {
-                title: "Automatic Sun Tracking Solution for Optimal Energy Production",
-                description: "Bachelor's Thesis project developing a dual-axis solar tracker system to automatically follow the sun for optimal photovoltaic energy production.",
-                overview: "This project represents the culmination of my bachelor's studies, where I designed and implemented an innovative solar tracking system. The system automatically adjusts both horizontally and vertically to maintain optimal sun exposure throughout the day, significantly improving energy efficiency compared to stationary solar panels.",
-                technologies: ["Arduino Programming", "Servo Motors", "Light Sensors", "Microcontroller Integration", "Solar Panel Systems", "C/C++ Programming", "System Calibration", "Data Analysis"],
-                achievements: [
-                    "Designed precision dual-axis tracking mechanism with servo motor control",
-                    "Improved energy efficiency by 25-35% compared to stationary panels",
-                    "Implemented real-time light sensor feedback system for accurate positioning",
-                    "Developed robust calibration algorithm to handle varying weather conditions",
-                    "Created comprehensive testing framework with data logging capabilities",
-                    "Documented complete system architecture and implementation details"
-                ],
-                challenges: [
-                    "Overcame sensor accuracy issues in varying light conditions",
-                    "Optimized power consumption of tracking motors vs. energy gained",
-                    "Developed weather-resistant housing for outdoor deployment",
-                    "Implemented fail-safe mechanisms for extreme weather protection"
-                ],
-                results: "The final system demonstrated consistent 30% improvement in energy output during optimal conditions, with automated operation requiring minimal maintenance. The project received high marks and was recommended for presentation at the university's engineering showcase.",
-                links: [
-                    { text: "View Documentation", url: "#", icon: "📄" },
-                    { text: "Technical Specifications", url: "#", icon: "⚙️" }
-                ]
+            orderIntake: {
+                title: "AI-Powered Order Intake Automation", organization: "Ernströmgruppen / Armatec", date: "October-December 2026", featured: true,
+                overview: "Co-developed a Python-based AI solution to automate incoming customer order processing. The solution is undergoing testing.",
+                technologies: ["Python", "LLMs", "Email processing", "Microsoft Dynamics 365 Business Central"],
+                details: ["Implemented email ingestion and LLM-based extraction of customer numbers, article numbers, quantities and prices.", "Integrated product and customer matching with Microsoft Dynamics 365 Business Central.", "Implemented human-review workflows and evaluated AI decisions using historical order emails."]
+            },
+            meetingAutomation: {
+                title: "Microsoft 365 Meeting Automation", organization: "Ernströmgruppen", date: "2026", featured: true,
+                overview: "Developed a Python application to automate Teams meeting workflows using Microsoft Graph REST APIs and Microsoft Entra ID.",
+                technologies: ["Python", "Microsoft Graph", "Microsoft Entra ID", "SharePoint", "Exchange Online", "Azure", "GitHub Actions"],
+                details: ["Implemented rule-based meeting eligibility and webhook-driven background processing.", "Implemented meeting-event handling, subscription management and organiser notifications.", "Designed integrations to retrieve meeting transcripts, store them centrally in SharePoint and send notifications through Exchange Online.", "Configured CI/CD pipelines using GitHub Actions and deployed the application to Microsoft Azure."]
+            },
+            serviceManagement: {
+                title: "AI-Powered Service Management Platform", organization: "Chalmers IT Division", date: "June-August 2026", featured: true,
+                overview: "Built an AI support platform with a RAG-based chatbot over internal knowledge-base articles.",
+                technologies: ["Python", "FastAPI", "RAG", "Semantic search", "BM25", "Machine learning", "Docker Compose", "Coolify"],
+                details: ["Combined semantic search, BM25 and title-based reranking to improve retrieval relevance.", "Identified recurring problem families in historical support tickets using unsupervised machine learning.", "Built an LLM-based planner that matches ticket drafts to problem families, retrieves similar cases and generates follow-up questions.", "Implemented automated testing and deployed the application using Docker Compose and Coolify."]
+            },
+            scanjetThesis: {
+                title: "Master's Thesis: AI/ML for Anomaly Detection", organization: "Scanjet AB", date: "2026", featured: true,
+                overview: "Designed and implemented an ETL and machine learning pipeline for anomaly detection on large-scale spatiotemporal and time-series data.",
+                technologies: ["Python", "PostgreSQL", "PostGIS", "ETL", "BYOL", "Embeddings", "Clustering", "Active learning", "SVM"],
+                details: ["Applied self-supervised learning using BYOL to learn representations from unlabelled data.", "Leveraged embeddings, clustering and active learning using SVM to detect anomalies with minimal human input.", "Built scalable Python workflows and validated results through visualisation and human-in-the-loop feedback."]
+            },
+            insurancePlatform: {
+                title: "Insurance Data Pipeline & Risk Modelling Platform", organization: "Personal Project", date: "August-October 2026", featured: true,
+                overview: "Developed an end-to-end ETL pipeline to process insurance policy and claims data.",
+                technologies: ["Python", "SQL", "PySpark", "PostgreSQL", "GLMs", "Gradient boosting", "SHAP", "FastAPI", "Docker", "AWS", "GitHub Actions"],
+                details: ["Implemented data quality checks for missing values, duplicates, invalid records and inconsistencies.", "Improved pipeline reliability through logging, error handling and retry mechanisms.", "Modelled claim frequency and severity using GLMs and gradient-boosted models.", "Evaluated predictive performance and calibration and used SHAP to explain risk estimates.", "Integrated data processing, model inference and SQL tools into a FastAPI application.", "Deployed using Docker and AWS with automated testing and CI/CD."]
+            },
+            higherEducation: {
+                title: "AI Solutions for Higher Education", organization: "Chalmers IT Division", date: "2025", featured: true,
+                overview: "Co-designed and prototyped four AI-driven applications for researcher discovery, personalised learning, student-risk analysis and alumni engagement.",
+                technologies: ["LLMs", "Knowledge graphs", "GraphRAG", "Semantic retrieval", "Predictive modelling"],
+                details: ["Developed ResearchBook, a researcher-discovery solution combining LLMs, knowledge graphs and semantic retrieval.", "Built additional prototypes using knowledge graphs and predictive modelling.", "Presented prototypes and technical recommendations to stakeholders."]
+            },
+            ragFineTuning: {
+                title: "RAG vs Fine-Tuning for Domain-Specific Question Answering", organization: "Academic Project", date: "October-December 2025", featured: false,
+                overview: "Compared RAG, LoRA fine-tuning and hybrid approaches for domain-specific question answering.",
+                technologies: ["Python", "Hugging Face", "PyTorch", "RAG", "LoRA fine-tuning", "Hybrid approaches"],
+                details: ["Explored retrieval-augmented generation, LoRA fine-tuning and hybrid approaches to domain-specific question answering."]
+            },
+            semanticSegmentation: {
+                title: "Semantic Segmentation of Images", organization: "Academic Project", date: "October-December 2025", featured: false,
+                overview: "Worked with multimodal satellite imagery combining RGB, infrared (IR) and digital surface model (DSM) data for semantic segmentation.",
+                technologies: ["Python", "PyTorch", "OpenCV", "RGB imagery", "Infrared imagery", "DSM", "CNN", "U-Net", "DeepLabV3", "SegFormer"],
+                details: ["Applied convolutional neural network approaches to multimodal satellite imagery.", "Worked with U-Net, DeepLabV3 and SegFormer architectures."]
+            },
+            autonomousAgent: {
+                title: "Autonomous LLM Agent for Data Exploration and Decision Support", organization: "Academic Project", date: "October-December 2024", featured: false,
+                overview: "Designed an autonomous LLM agent around modular tool-calling workflows for data exploration and decision support.",
+                technologies: ["LLMs", "Tool calling", "Data retrieval", "Analytical components", "Memory-aware execution"],
+                details: ["Combined data retrieval and analytical components in modular tool-calling workflows.", "Used memory-aware iterative execution to support multi-step data exploration and decision support."]
             },
             volvo: {
-                title: "Volvo Cars: Waste Data Visualization and Reporting Project",
-                description: "Collaborated with Volvo Cars on waste management optimization at Torslanda facility using advanced data visualization and KPI development.",
-                overview: "This industry collaboration project focused on enhancing Volvo's sustainability practices through innovative data visualization solutions. Working directly with Volvo's environmental team, I developed comprehensive reporting systems and interactive visualizations to optimize waste management processes at their Torslanda manufacturing facility.",
-                technologies: ["Python", "Data Analysis", "Interactive Dashboards", "Streamlit", "Pandas", "Plotly", "Geographic Mapping", "KPI Development", "SQL", "Data Processing"],
-                achievements: [
-                    "Created interactive waste management dashboard with real-time KPI tracking",
-                    "Developed geographic mapping system for facility-wide waste flow visualization",
-                    "Implemented automated reporting system reducing manual work by 60%",
-                    "Designed predictive analytics for waste generation patterns",
-                    "Built user-friendly interface for non-technical stakeholders",
-                    "Established baseline metrics for future sustainability improvements"
-                ],
-                challenges: [
-                    "Integrated multiple data sources with inconsistent formats",
-                    "Designed visualizations accessible to diverse stakeholder groups",
-                    "Ensured data privacy and security compliance with Volvo standards",
-                    "Created scalable solution for potential rollout to other facilities"
-                ],
-                results: "The project successfully provided Volvo with actionable insights into waste management efficiency, leading to identification of optimization opportunities worth significant environmental and cost savings. The solution is being considered for implementation across additional Volvo facilities.",
-                links: [
-                    { text: "Volvo Sustainability", url: "https://www.volvocars.com/intl/sustainability", icon: "🌱" },
-                    { text: "Project Summary", url: "#", icon: "📊" }
-                ]
+                title: "Data Reporting & Visualisation for Volvo Cars", organization: "Volvo Cars", date: "January-March 2024", featured: false,
+                overview: "Built automated reporting and map-based visualisation using structured and geospatial data for Volvo Cars.",
+                technologies: ["Python", "Streamlit", "Pandas", "Structured data", "Geospatial data", "Automated reporting", "Map-based visualisation"],
+                details: ["Used Python, Streamlit and Pandas to work with structured and geospatial data.", "Created automated reporting and map-based visualisation."]
+            },
+            solar: {
+                title: "Dual-Axis Solar Tracking System", organization: "Bachelor's Thesis", date: "January-June 2024", featured: false,
+                overview: "Designed and tested a C++ and Arduino dual-axis solar tracker using LDR sensors and servo motors.",
+                technologies: ["C++", "Arduino", "LDR sensors", "Servo motors", "CAD", "3D printing", "Performance testing"],
+                details: ["Designed and assembled the system using CAD and 3D-printed components.", "Performed system testing to assess solar tracking performance."]
             },
             security: {
-                title: "Security System Project",
-                description: "Developed a comprehensive security system using MD-407 microcontrollers connected via Controller Area Network (CAN-bus) protocol.",
-                overview: "This project demonstrates advanced microcontroller programming and network communication skills. I designed and implemented a distributed security system using multiple MD-407 microcontrollers communicating through CAN-bus protocol, creating a scalable and robust security solution.",
-                technologies: ["MD-407 Microcontrollers", "CAN-bus Protocol", "C Programming", "Network Communication", "Digital I/O", "Interrupt Handling", "Security Protocols", "System Architecture", "Hardware Integration"],
-                achievements: [
-                    "Designed distributed architecture with central control unit and peripheral sensors",
-                    "Implemented robust CAN-bus communication protocol between multiple nodes",
-                    "Created secure authentication system with encrypted message passing",
-                    "Developed modular design allowing easy addition of new security components",
-                    "Built comprehensive testing framework for system validation",
-                    "Implemented fail-safe mechanisms ensuring system reliability"
-                ],
-                challenges: [
-                    "Optimized CAN-bus message priorities for real-time security responses",
-                    "Handled network collision detection and message retry mechanisms",
-                    "Implemented power-efficient operation for battery-powered sensors",
-                    "Ensured system stability during network node failures"
-                ],
-                results: "The completed system successfully demonstrated reliable multi-node communication with sub-second response times for security events. The modular architecture allows for easy expansion and has been praised for its professional implementation of industry-standard protocols.",
-                links: [
-                    { text: "CAN Protocol Documentation", url: "#", icon: "📡" },
-                    { text: "System Architecture", url: "#", icon: "🔧" }
-                ]
+                title: "Distributed Security System with Microcontrollers and CAN Bus", organization: "Academic Project", date: "October 2022-January 2023", featured: false,
+                overview: "Built a distributed security system using an MD-407 central control unit, peripheral units and CAN bus communication.",
+                technologies: ["MD-407 microcontrollers", "Central control unit", "Peripheral units", "CAN bus communication"],
+                details: ["Connected the central control unit and peripheral units using CAN bus communication."]
+            },
+            skinCancer: {
+                title: "Skin Cancer Classification using Deep Learning", organization: "Academic Project", date: "January-March 2025", featured: false,
+                overview: "Developed skin cancer classification models with CNN architectures (VGG16, VGG19 and ResNet18) and DINOv2, with data augmentation and evaluation using accuracy, recall and ROC-AUC.",
+                technologies: ["CNNs", "Batch normalisation", "Residual connections", "VGG16", "VGG19", "ResNet18", "DINOv2", "Data augmentation"],
+                details: ["Worked with CNN architectures, batch normalisation and residual connections.", "Included VGG16, VGG19, ResNet18 and DINOv2 approaches.", "Applied data augmentation and evaluated using accuracy, recall and ROC-AUC."]
+            },
+            breastCancer: {
+                title: "Breast Cancer Diagnosis using Machine Learning", organization: "Academic Project", date: "", featured: false,
+                overview: "Used image-derived nuclear features, Kernel Density Estimation and threshold selection for rule-based and machine-learning breast cancer classification.",
+                technologies: ["Image-derived nuclear features", "Kernel Density Estimation", "Threshold selection", "Rule-based classification", "Random Forest", "Hybrid classifiers"],
+                details: ["Selected classification thresholds using Kernel Density Estimation.", "Applied rule-based classification, Random Forest and hybrid classifiers.", "Evaluated with accuracy, precision, recall and ROC-AUC."]
             }
         };
 
+        function makeProjectCard(projectId, project, secondary) {
+            const card = document.createElement('article');
+            card.className = 'card project-card fade-in' + (secondary ? ' secondary-project' : '');
+            const title = document.createElement('h3');
+            title.className = 'card-title';
+            title.textContent = project.title;
+            card.appendChild(title);
+            const organization = document.createElement('p');
+            organization.className = 'card-subtitle';
+            organization.textContent = project.organization;
+            card.appendChild(organization);
+            if (project.date) {
+                const date = document.createElement('p');
+                date.className = 'card-meta';
+                date.textContent = project.date;
+                card.appendChild(date);
+            }
+            const content = document.createElement('div');
+            content.className = 'card-content';
+            const description = document.createElement('p');
+            description.textContent = project.overview;
+            content.appendChild(description);
+            const techHeading = document.createElement('h4');
+            techHeading.textContent = 'Technologies & Methods';
+            content.appendChild(techHeading);
+            const techTags = document.createElement('div');
+            techTags.className = 'tech-tags';
+            project.technologies.forEach(function (technology) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = technology;
+                techTags.appendChild(tag);
+            });
+            content.appendChild(techTags);
+            const button = document.createElement('button');
+            button.className = 'project-btn';
+            button.type = 'button';
+            button.textContent = 'View Details';
+            button.addEventListener('click', function () { openModal(projectId, button); });
+            content.appendChild(button);
+            card.appendChild(content);
+            return card;
+        }
+
+        const featuredProjects = document.getElementById('featured-projects');
+        const otherProjects = document.getElementById('other-projects');
+        Object.keys(projectData).forEach(function (projectId) {
+            const project = projectData[projectId];
+            const card = makeProjectCard(projectId, project, !project.featured);
+            (project.featured ? featuredProjects : otherProjects).appendChild(card);
+            scrollObserver.observe(card);
+        });
+
         // Modal functions
-        function openModal(projectId) {
+        let modalReturnFocus = null;
+        function openModal(projectId, trigger) {
             const modal = document.getElementById('modal-overlay');
             const titleElement = document.getElementById('modal-title');
             const contentElement = document.getElementById('modal-content');
-            
             const project = projectData[projectId];
             if (!project) return;
-
+            modalReturnFocus = trigger || document.activeElement;
             titleElement.textContent = project.title;
-            
-            contentElement.innerHTML = `
-                <div class="modal-section">
-                    <h3>🎯 Project Overview</h3>
-                    <p>${project.overview}</p>
-                </div>
+            contentElement.replaceChildren();
 
-                <div class="modal-section">
-                    <h3>💻 Technologies Used</h3>
-                    <div class="modal-tech">
-                        ${project.technologies.map(tech => `<span class="tag">${tech}</span>`).join('')}
-                    </div>
-                </div>
+            const overviewSection = document.createElement('section');
+            overviewSection.className = 'modal-section';
+            const overviewHeading = document.createElement('h3');
+            overviewHeading.textContent = 'Project Overview';
+            const overviewText = document.createElement('p');
+            overviewText.textContent = project.overview;
+            overviewSection.append(overviewHeading, overviewText);
+            contentElement.appendChild(overviewSection);
 
-                <div class="modal-section">
-                    <h3>🏆 Key Achievements</h3>
-                    <ul class="modal-list">
-                        ${project.achievements.map(achievement => `<li>${achievement}</li>`).join('')}
-                    </ul>
-                </div>
+            const techSection = document.createElement('section');
+            techSection.className = 'modal-section';
+            const techHeading = document.createElement('h3');
+            techHeading.textContent = 'Technologies & Methods';
+            const techTags = document.createElement('div');
+            techTags.className = 'modal-tech';
+            project.technologies.forEach(function (technology) {
+                const tag = document.createElement('span');
+                tag.className = 'tag';
+                tag.textContent = technology;
+                techTags.appendChild(tag);
+            });
+            techSection.append(techHeading, techTags);
+            contentElement.appendChild(techSection);
 
-                <div class="modal-section">
-                    <h3>⚡ Technical Challenges</h3>
-                    <ul class="modal-list">
-                        ${project.challenges.map(challenge => `<li>${challenge}</li>`).join('')}
-                    </ul>
-                </div>
-
-                <div class="modal-section">
-                    <h3>📈 Results & Impact</h3>
-                    <p>${project.results}</p>
-                </div>
-
-                <div class="modal-section">
-                    <h3>🔗 Project Links</h3>
-                    <div class="modal-links">
-                        ${project.links.map(link => `
-                            <a href="${link.url}" class="modal-link" target="_blank">
-                                <span>${link.icon}</span>
-                                <span>${link.text}</span>
-                            </a>
-                        `).join('')}
-                    </div>
-                </div>
-            `;
-
+            if (project.details.length) {
+                const detailsSection = document.createElement('section');
+                detailsSection.className = 'modal-section';
+                const detailsHeading = document.createElement('h3');
+                detailsHeading.textContent = 'Project Details';
+                const detailsList = document.createElement('ul');
+                detailsList.className = 'modal-list';
+                project.details.forEach(function (detail) {
+                    const item = document.createElement('li');
+                    item.textContent = detail;
+                    detailsList.appendChild(item);
+                });
+                detailsSection.append(detailsHeading, detailsList);
+                contentElement.appendChild(detailsSection);
+            }
             modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
+            modal.querySelector('.modal-close').focus();
         }
 
         function closeModal(event) {
-            if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) {
-                return;
-            }
-            
+            if (event && event.target !== event.currentTarget && !event.target.classList.contains('modal-close')) return;
             const modal = document.getElementById('modal-overlay');
+            if (!modal.classList.contains('active')) return;
             modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+            if (modalReturnFocus && typeof modalReturnFocus.focus === 'function') modalReturnFocus.focus();
         }
 
         // Close modal with Escape key
